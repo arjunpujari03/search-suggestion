@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Search Suggestion</title>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<style>
+#suggestions{
+    border:1px solid #ccc;
+    width:200px;
+    display:none;
+}
+
+#suggestions div{
+    padding:5px;
+    cursor:pointer;
+}
+
+#suggestions div:hover{
+    background:#f0f0f0;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Search Suggestion </h2>
+
+<input type="text" id="search" placeholder="Search here...">
+
+<div id="suggestions"></div>
+
+<script>
+
+var data = ["Apple","Banana","Mango","Orange","Pineapple","Grapes","Watermelon"];
+
+$("#search").keyup(function(){
+
+    var value = $(this).val().toLowerCase();
+    $("#suggestions").empty();
+
+    if(value !== ""){
+        var results = data.filter(function(item){
+            return item.toLowerCase().indexOf(value) !== -1;
+        });
+
+        if(results.length){
+            $("#suggestions").show();
+            results.forEach(function(item){
+                $("#suggestions").append("<div>"+item+"</div>");
+            });
+        } else {
+            $("#suggestions").hide();
+        }
+    } else {
+        $("#suggestions").hide();
+    }
+});
+
+$(document).on("click","#suggestions div",function(){
+    $("#search").val($(this).text());
+    $("#suggestions").hide();
+});
+
+</script>
+
+</body>
+</html>
